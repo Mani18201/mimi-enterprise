@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mimi Enterprises | Quality, Hygiene, and Excellence in Every Sector</title>
+<style>
+  :root{
+    --brand-blue:#0D1B2A;
+    --brand-accent:#1E90FF;
+    --brand-white:#ffffff;
+  }
+  body{font-family:Arial, sans-serif;margin:0;background:var(--brand-white);color:var(--brand-blue)}
+  header{background:var(--brand-blue);color:var(--brand-white);padding:1rem;display:flex;justify-content:space-between;align-items:center}
+  nav a{color:var(--brand-white);margin:0 .5rem;text-decoration:none}
+  nav a:hover{color:var(--brand-accent)}
+  section{padding:2rem;max-width:1000px;margin:auto}
+  .btn{background:var(--brand-accent);color:#fff;padding:.5rem 1rem;border:none;border-radius:5px;cursor:pointer;text-decoration:none}
+  .btn:hover{opacity:.9}
+</style>
+</head>
+<body>
+<header>
+  <div><strong>Mimi Enterprises</strong></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#quote">Quote</a>
+  </nav>
+</header>
+<section id="home">
+  <h1>Welcome to Mimi Enterprises</h1>
+  <p>Quality, Hygiene, and Excellence in Every Sector.</p>
+</section>
+<section id="quote">
+  <h2>Request a Quote / Order Now</h2>
+  <form onsubmit="return handleOrder(event)">
+    <p><input name="name" placeholder="Full Name" required></p>
+    <p><input name="email" type="email" placeholder="Email" required></p>
+    <p><input name="phone" placeholder="Phone" required></p>
+    <p><select name="division" required>
+      <option value="">Select Division</option>
+      <option>Cleaning Products Manufacturing</option>
+      <option>Food Processing</option>
+      <option>Cleaning Services</option>
+    </select></p>
+    <p><textarea name="message" placeholder="Details" required></textarea></p>
+    <p>
+      <select name="sendvia" required>
+        <option value="whatsapp">Send via WhatsApp</option>
+        <option value="email">Send via Email</option>
+      </select>
+    </p>
+    <p><button class="btn" type="submit">Send</button></p>
+  </form>
+  <p><button class="btn" onclick="exportCSV()">Export Orders CSV</button></p>
+</section>
+<script>
+const WHATSAPP_NUMBER = '+255789101074';
+const EMAIL_ADDRESS = 'info@mimienterprises.co.tz';
+
+function handleOrder(e){
+  e.preventDefault();
+  const form = e.target;
+  const order = {
+    name: form.name.value,
+    email: form.email.value,
+    phone: form.phone.value,
+    division: form.division.value,
+    message: form.message.value
+  };
+  saveOrder(order);
+  if(form.sendvia.value === 'whatsapp'){
+    const text = encodeURIComponent(`Order from ${order.name}\nPhone: ${order.phone}\nDivision: ${order.division}\nMessage: ${order.message}`);
+    window.open(`https://wa.me/${WHATSAPP_NUMBER.replace(/\+/g,'')}/?text=${text}`,'_blank');
+  } else {
+    const subject = encodeURIComponent('New Order Request');
+    const body = encodeURIComponent(`Name: ${order.name}\nPhone: ${order.phone}\nDivision: ${order.division}\nMessage: ${order.message}`);
+    window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+  }
+  form.reset();
+  return false;
+}
+
+function saveOrder(order){
+  const orders = JSON.parse(localStorage.getItem('orders')||'[]');
+  orders.push({...order, date:new Date().toISOString()});
+  localStorage.setItem('orders', JSON.stringify(orders));
+}
+
+function exportCSV(){
+  const orders = JSON.parse(localStorage.getItem('orders')||'[]');
+  if(!orders.length){alert('No orders to export');return;}
+  const header = Object.keys(orders[0]).join(',');
+  const rows = orders.map(o=>Object.values(o).map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+  const csv = [header,...rows].join('\n');
+  const blob = new Blob([csv],{type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'orders.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic SEO -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mimi Enterprises | Quality, Hygiene, and Excellence in Every Sector</title>
+  <meta name="description" content="Mimi Enterprises is a multi-division company in Tanzania specializing in cleaning products manufacturing, food processing, and professional cleaning services." />
+  <meta name="keywords" content="Mimi Enterprises, cleaning products, food processing, cleaning services, Tanzania, hygiene, corporate services" />
+  <link rel="canonical" href="https://www.example.com/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mimi Enterprises" />
+  <meta property="og:description" content="Quality, Hygiene, and Excellence in Every Sector." />
+  <meta property="og:image" content="/assets/logo.png" />
+  <meta property="og:url" content="https://www.example.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/Logoo.png" />
+
+  <!-- Styles: White, Dark Blue, Dodger Blue -->
+  <style>
+    :root{
+      --brand-blue:darkblue;    /* dark blue */
+      --brand-accent:#1E90FF;  /* dodger blue */
+      --brand-white:#ffffff;   /* white */
+      --text:#0D1B2A;
+      --muted:#4a5a70;
+      --maxw:1200px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    body{font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans"; color:var(--text); line-height:1.6; background:#ffffff}
+
+    .container{max-width:var(--maxw); margin-inline:auto; padding:0 1rem}
+
+    header{position:sticky; top:0; z-index:1000; background:var(--brand-white); border-bottom:1px solid rgba(13,27,42,.08)}
+    .topbar{display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.75rem 0}
+    .brand{display:flex; align-items:center; gap:.75rem; text-decoration:none}
+    .brand img{width:44px; height:44px; border-radius:10px; object-fit:cover}
+    .brand h1{font-size:1.05rem; margin:0; color:var(--brand-blue)}
+    .brand small{display:block; color:var(--muted); font-weight:500}
+
+    nav{display:flex; gap:.75rem; align-items:center}
+    .nav-links{display:flex; gap:.25rem}
+    .nav-links a{padding:.5rem .75rem; border-radius:.5rem; text-decoration:none; color:var(--brand-blue); font-weight:600}
+    .nav-links a:hover{background:#e9f2ff}
+
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.65rem 1rem; border-radius:.7rem; text-decoration:none; font-weight:700; border:1px solid transparent; cursor:pointer}
+    .btn.primary{background:var(--brand-accent); color:#fff; border-color:transparent}
+    .btn.primary:hover{filter:brightness(.95)}
+    .btn.outline{background:transparent; color:var(--brand-blue); border-color:#cfe3ff}
+    .btn.outline:hover{background:#f1f7ff}
+
+    .mobile-toggle{display:none}
+
+    .hero{position:relative; overflow:hidden; background:linear-gradient(135deg, var(--brand-blue), #15304a); color:#e9f3ff}
+    .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:2rem; align-items:center; padding:clamp(2rem, 4vw, 4rem) 0}
+    .hero h2{font-size:clamp(1.8rem, 3.2vw, 3rem); line-height:1.2; margin:0 0 .75rem}
+    .hero p{color:#cfe1ff; margin:0 0 1.25rem}
+    .badge{background:rgba(255,255,255,.12); color:#fff; padding:.4rem .65rem; border-radius:999px; font-size:.85rem; border:1px solid rgba(255,255,255,.2); margin-right:.5rem}
+    .hero-media{position:relative; aspect-ratio:4/3; border-radius:1rem; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.2)}
+
+    section{padding:clamp(2rem, 6vw, 4rem) 0}
+    .section-title{font-size:clamp(1.4rem, 2.2vw, 2rem); color:var(--brand-blue); margin:0 0 .75rem}
+    .lead{color:var(--muted); max-width:60ch}
+
+    .mission{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem}
+    .card{background:#fff; border:1px solid #e6edf6; border-radius:1rem; padding:1.2rem; box-shadow:0 10px 24px rgba(13,27,42,.05)}
+    .card h3{margin:.2rem 0 .4rem; color:var(--brand-blue)}
+    .card p{color:#4b5b71}
+
+    .divisions{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem}
+    .division{display:flex; flex-direction:column; gap:.75rem}
+    .division .thumb{aspect-ratio:16/10; border-radius:.8rem; overflow:hidden; border:1px solid #e6edf6}
+
+    .products{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem}
+    .product .thumb{aspect-ratio:1/1; border-radius:.8rem; overflow:hidden; border:1px solid #e6edf6}
+    .product h4{margin:.4rem 0 .2rem}
+
+    .services{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem}
+    .service .thumb{aspect-ratio:16/10; border-radius:.8rem; overflow:hidden; border:1px solid #e6edf6}
+
+    .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:1rem}
+    form .field{display:flex; flex-direction:column; gap:.3rem}
+    .field label{font-weight:700; color:var(--brand-blue)}
+    .field input,.field select,.field textarea{padding:.8rem .9rem; border:1px solid #d6e0ee; border-radius:.7rem; outline:0; font:inherit; background:#fff}
+    .field textarea{min-height:130px; resize:vertical}
+
+    footer{background:var(--brand-blue); color:#b6c6dd}
+    .footgrid{display:grid; grid-template-columns:2fr 1fr 1fr 1.4fr; gap:1rem}
+    footer a{color:#cfe1ff; text-decoration:none}
+    .copyright{border-top:1px solid rgba(255,255,255,.12); margin-top:1rem; padding-top:1rem; font-size:.9rem; color:#cfe1ff}
+
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .mission,.divisions,.products,.services,.contact-grid,.form-grid,.footgrid{grid-template-columns:1fr}
+      nav{position:relative}
+      .mobile-toggle{display:inline-flex; background:#e9f2ff; border:none; padding:.5rem .7rem; border-radius:.6rem; font-weight:700}
+      .nav-links{position:absolute; right:0; top:120%; background:#fff; border:1px solid #e6edf6; border-radius:.8rem; padding:.5rem; display:none; flex-direction:column; min-width:200px; box-shadow:0 16px 40px rgba(13,27,42,.12)}
+      .nav-links.show{display:flex}
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Mimi Enterprises",
+    "url": "https://www.example.com/",
+    "logo": "/assets/logo.png",
+    "slogan": "Quality, Hygiene, and Excellence in Every Sector.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "TZ",
+      "addressLocality": "Zanzibar",
+      "streetAddress": "Bububu, Shehia ya mbuzini"
+    },
+    "sameAs": [
+      "https://facebook.com/yourpage",
+      "https://instagram.com/yourpage"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "telephone": "+255-719-421-015",
+      "email": "mimigroup08@gmail.com"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header aria-label="Top Navigation">
+    <div class="container topbar">
+      <a class="brand" href="#home">
+        <img src="assets/logo.png" alt="Mimi Enterprises logo" width="42" height="42" loading="eager" />
+        <div>
+          <h1>Mimi Enterprises</h1>
+          <small>Quality, Hygiene, and Excellence in Every Sector.</small>
+        </div>
+      </a>
+      <nav>
+        <button class="mobile-toggle" aria-expanded="false" aria-controls="primary-menu" onclick="toggleMenu()">Menu</button>
+        <div id="primary-menu" class="nav-links" role="menubar">
+          <a role="menuitem" href="#home">Home</a>
+          <a role="menuitem" href="#about">About Us</a>
+          <a role="menuitem" href="#divisions">Our Divisions</a>
+          <a role="menuitem" href="#products">Products</a>
+          <a role="menuitem" href="#services">Services</a>
+          <a role="menuitem" href="#contact">Contact Us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="hero" aria-label="Hero">
+    <div class="container hero-grid">
+      <div>
+        <h2>Premium Cleaning Products, Trusted Food Processing, and Professional Services—All in One Company.</h2>
+        <p>Based in Tanzania, we deliver quality and hygiene across multiple sectors with modern facilities and a customer-first approach.</p>
+        <div>
+          <span class="badge">ISO-ready Processes</span>
+          <span class="badge">Fast Fulfillment</span>
+          <span class="badge">Nationwide Delivery</span>
+        </div>
+        <div style="display:flex; gap:.6rem; flex-wrap:wrap">
+          <a class="btn primary" href="#quote">Request a Quote</a>
+          <a class="btn outline" href="#products">Explore Products</a>
+        </div>
+      </div>
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/logo.png" alt="Manufacturing, food processing, and cleaning services collage" loading="eager" />
+      </div>
+    </div>
+  </main>
+
+  <section id="about" aria-label="About Us">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <p class="lead">Mimi Enterprises is a multi-division company serving households, businesses, and industries across Tanzania and the region. We combine rigorous quality control with modern technology to produce reliable cleaning products, process safe and hygienic foods, and deliver professional cleaning services.</p>
+      <div class="mission" style="margin-top:1rem">
+        <div class="card">
+          <h3>Our Mission</h3>
+          <p>To provide quality, hygienic, and affordable products and services that improve everyday life for our customers.</p>
+        </div>
+        <div class="card">
+          <h3>Our Vision</h3>
+          <p>To be a regional leader in cleanliness, food safety, and service excellence, driving sustainable growth and innovation.</p>
+        </div>
+        <div class="card">
+          <h3>Our Values</h3>
+          <p>Integrity, Quality, Hygiene, Customer Focus, Innovation, and Sustainability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="divisions" aria-label="Our Divisions">
+    <div class="container">
+      <h2 class="section-title">Our Divisions</h2>
+      <p class="lead">We operate across three primary divisions. Explore each to learn more and take action.</p>
+      <div class="divisions" style="margin-top:1rem">
+        <article class="card division" aria-labelledby="div-cleaning-products-title">
+          <div class="thumb"><img loading="lazy" src="assets/male-worker-inspecting-bottles-juice-factory.jpg" alt="Bottled cleaning products on a production line" /></div>
+          <h3 id="div-cleaning-products-title">Cleaning Products Manufacturing</h3>
+          <p>Household, office, and industrial cleaning products formulated for performance and safety: disinfectants, detergents, floor and tile cleaners, hand wash, and more.</p>
+          <div style="display:flex; gap:.5rem; flex-wrap:wrap">
+            <a class="btn primary" href="#quote" aria-label="Request a quote for cleaning products">Request a Quote</a>
+            <a class="btn outline" href="#products">View Products</a>
+          </div>
+        </article>
+
+        <article class="card division" aria-labelledby="div-food-processing-title">
+          <div class="thumb"><img loading="lazy" src="assets/side-view-women-working-kitchen.jpg" alt="Food processing facility with hygienic packaging" /></div>
+          <h3 id="div-food-processing-title">Food Processing</h3>
+          <p>High-quality, hygienically processed foods for local and regional markets: grains, spices, sauces, snacks, and ready-to-cook items with reliable shelf life.</p>
+          <div style="display:flex; gap:.5rem; flex-wrap:wrap">
+            <a class="btn primary" href="#quote" aria-label="Request a quote for food processing">Request a Quote</a>
+            <a class="btn outline" href="#contact">Contact Sales</a>
+          </div>
+        </article>
+
+        <article class="card division" aria-labelledby="div-cleaning-services-title">
+          <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop" alt="Professional cleaners working in an office" /></div>
+          <h3 id="div-cleaning-services-title">Cleaning Services</h3>
+          <p>Reliable, professional cleaning for offices, homes, and workplaces—including deep cleans, post-construction, and ongoing maintenance contracts.</p>
+          <div style="display:flex; gap:.5rem; flex-wrap:wrap">
+            <a class="btn primary" href="#quote" aria-label="Request a quote for cleaning services">Request a Quote</a>
+            <a class="btn outline" href="#services">View Services</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" aria-label="Products">
+    <div class="container">
+      <h2 class="section-title">Featured Products</h2>
+      <p class="lead">A preview of our cleaning product range. All items can be white-labeled or ordered in bulk.</p>
+      <div class="products" style="margin-top:1rem">
+        <article class="card product" aria-labelledby="prod-1-title">
+          <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1628615442295-597652ef35f1?q=80&w=1200&auto=format&fit=crop" alt="Disinfectant spray bottle" /></div>
+          <h4 id="prod-1-title">Mimi Best cleaner</h4>
+          <span class="price">Custom Pricing</span>
+          <p>Powerful germ protection for homes and offices. Available in multiple fragrances and sizes.</p>
+          <a class="btn outline" href="#quote">Order Now</a>
+        </article>
+        <article class="card product" aria-labelledby="prod-2-title">
+          <div class="thumb"><img loading="lazy" src="assets/hand wash.png" alt="Hand wash bottles" /></div>
+          <h4 id="prod-2-title">Mimi Antibacterial Hand Wash</h4>
+          <span class="price">5000 TSH</span>
+          <p>Gentle on skin, tough on germs. Ideal for workplaces, schools, and homes.</p>
+          <a class="btn outline" href="#quote">Order Now</a>
+        </article>
+        <article class="card product" aria-labelledby="prod-3-title">
+          <div class="thumb"><img loading="lazy" src="assets/mimi best cleaner.png" alt="Floor cleaner jug" /></div>
+          <h4 id="prod-3-title">mimi best Cleaner</h4>
+          <span class="price">5000 TSH</span>
+          <p>Shine and protection for tiles and hard floors. Low residue and fresh scent.</p>
+          <a class="btn outline" href="#quote">Order Now</a>
+        </article>
+         <article class="card product" aria-labelledby="prod-3-title">
+          <div class="thumb"><img loading="lazy" src="assets/shower gel.png" alt="Floor cleaner jug" /></div>
+          <h4 id="prod-3-title">mimi shower gel</h4>
+          <span class="price">5000 TSH</span>
+          <p>Shine and protection for tiles and hard floors. Low residue and fresh scent.</p>
+          <a class="btn outline" href="#quote">Order Now</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" aria-label="Services">
+    <div class="container">
+      <h2 class="section-title">Cleaning Services</h2>
+      <p class="lead">Flexible service plans tailored to your space and schedule. One-off deep cleans or ongoing contracts.</p>
+      <div class="services" style="margin-top:1rem">
+        <article class="card service" aria-labelledby="svc-1-title">
+          <div class="thumb"><img loading="lazy" src="assets/office cleaning.jpg" alt="Office cleaning" /></div>
+          <h4 id="svc-1-title">Office Cleaning</h4>
+          <p>Daily/weekly office cleaning, sanitization, and waste management for a productive workspace.</p>
+        </article>
+        <article class="card service" aria-labelledby="svc-2-title">
+          <div class="thumb"><img loading="lazy" src="assets/home cleaning.jpg" alt="Home cleaning" /></div>
+          <h4 id="svc-2-title">Residential Cleaning</h4>
+          <p>Regular housekeeping, deep cleaning, and move-in/move-out services, executed by vetted teams.</p>
+        </article>
+        <article class="card service" aria-labelledby="svc-3-title">
+          <div class="thumb"><img loading="lazy" src="assets/still-life-cleaning-tools.jpg" alt="Post-construction cleaning" /></div>
+          <h4 id="svc-3-title">Post-Construction</h4>
+          <p>Dust removal, surface polishing, and final prep to make new spaces ready for use.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" aria-label="Request a Quote">
+    <div class="container">
+      <h2 class="section-title">Request a Quote / Order Now</h2>
+      <p class="lead">Tell us what you need and we’ll get back to you quickly.</p>
+      <form class="card" onsubmit="return submitQuote(event)" aria-describedby="quote-helper">
+        <p id="quote-helper" style="margin:0 0 .8rem; color:var(--muted)">All fields marked * are required.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full Name *</label>
+            <input id="name" name="name" type="text" required placeholder="Your full name" />
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+255 7XX XXX XXX" />
+          </div>
+          <div class="field">
+            <label for="division">Division *</label>
+            <select id="division" name="division" required>
+              <option value="">Select a division</option>
+              <option>Cleaning Products Manufacturing</option>
+              <option>Food Processing</option>
+              <option>Cleaning Services</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label for="message">Details *</label>
+            <textarea id="message" name="message" required placeholder="Please describe your order or requirements (quantities, service location, timeline, etc.)"></textarea>
+          </div>
+        </div>
+        <div style="display:flex; gap:.6rem; align-items:center; justify-content:flex-start; margin-top:.5rem">
+          <button class="btn primary" type="submit">Submit Request</button>
+          <span id="quote-status" role="status" aria-live="polite" style="font-weight:600"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact" aria-label="Contact Us">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <div class="contact-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem">
+        <div class="card">
+          <h3>Head Office</h3>
+          <p>Bububu, Shehia ya mbuzini, Zanzibar, Tanzania</p>
+          <p><strong>Phone:</strong> +255-719-421-015</p>
+          <p><strong>Email:</strong> info@mimienterprises.co.tz</p>
+        </div>
+        <div class="card">
+          <h3>Working Hours</h3>
+          <p>Mon–Fri: 8:30 AM – 5:30 PM</p>
+          <p>Sat: 9:00 AM – 1:00 PM</p>
+          <p>Sun & Public Holidays: Closed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer aria-label="Footer">
+    <div class="container">
+      <div class="footgrid" style="padding:2rem 0; display:grid; grid-template-columns:2fr 1fr 1fr 1.4fr; gap:1rem">
+        <div>
+          <div style="display:flex; align-items:center; gap:.6rem">
+            <img src="/assets/logo.png" alt="Mimi Enterprises" width="36" height="36" />
+            <div>
+              <strong style="color:#ffffff">Mimi Enterprises</strong>
+              <div style="color:#cfe1ff">Quality, Hygiene, and Excellence in Every Sector.</div>
+            </div>
+          </div>
+          <p style="margin:.8rem 0 0; max-width:50ch; color:#cfe1ff">We deliver quality across cleaning products, food processing, and professional cleaning services. Based in Tanzania and serving the region.</p>
+        </div>
+        <div>
+          <h4 style="color:#ffffff; margin:.2rem 0 .6rem">Company</h4>
+          <ul style="list-style:none; padding:0; margin:0; display:grid; gap:.4rem">
+            <li><a href="#about">About</a></li>
+            <li><a href="#divisions">Divisions</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color:#ffffff; margin:.2rem 0 .6rem">Support</h4>
+          <ul style="list-style:none; padding:0; margin:0; display:grid; gap:.4rem">
+            <li><a href="#quote">Request a Quote</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="mimigroup08@gmail.com">Email Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color:#ffffff; margin:.2rem 0 .6rem">Follow</h4>
+          <ul style="list-style:none; padding:0; margin:0; display:grid; gap:.4rem">
+            <li><a href="https://facebook.com/yourpage" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://instagram.com/yourpage" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://x.com/yourpage" target="_blank" rel="noopener">X (Twitter)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">&copy; <span id="year"></span> Mimi Enterprises. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      const menu = document.getElementById('primary-menu');
+      const toggle = document.querySelector('.mobile-toggle');
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', (!expanded).toString());
+      menu.classList.toggle('show');
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+          history.replaceState(null, '', '#' + id);
+          const menu = document.getElementById('primary-menu');
+          menu?.classList.remove('show');
+          document.querySelector('.mobile-toggle')?.setAttribute('aria-expanded','false');
+        }
+      });
+    });
+
+    // Submit to backend/api.php
+    async function submitQuote(e){
+      e.preventDefault();
+      const status = document.getElementById('quote-status');
+      status.textContent = 'Submitting...';
+      const form = e.target;
+      const payload = {
+        name: form.name.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        division: form.division.value,
+        message: form.message.value
+      };
+      try{
+        const res = await fetch('backend/api.php', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if(res.ok){
+          status.textContent = data.message || 'Thank you! Your request has been received.';
+          form.reset();
+        }else{
+          status.textContent = data.error || 'Sorry, something went wrong.';
+        }
+      }catch(err){
+        status.textContent = 'Network error. Please try again.';
+      }
+      return false;
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const hero = document.querySelector('.hero-media img');
+    if(hero){ hero.sizes = '(max-width: 980px) 100vw, 50vw'; }
+  </script>
+
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js";
+
+  const SUPABASE_URL = "https://ksaiwtovsbrbhekyfsaq.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtzYWl3dG92c2JyYmhla3lmc2FxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3MjI3MjAsImV4cCI6MjA3MDI5ODcyMH0.plOs0tmwCjUbdI7DYQByqqkLzuipF7DTDK4AhgjcY4U";
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // Helper: attach to a form with id="quote-form" OR any form using onsubmit="submitQuote(event)"
+  function hookForm() {
+    const explicit = document.querySelector('form#quote-form');
+    const implicit = [...document.querySelectorAll('form')].find(f => (f.getAttribute('onsubmit')||'').includes('submitQuote'));
+    return explicit || implicit || null;
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const statusEl = document.getElementById('quote-status') || (()=>{ const s=document.createElement('div'); s.id='quote-status'; s.style.marginTop='8px'; form.appendChild(s); return s; })();
+    statusEl.textContent = "Submitting...";
+
+    // Field names expected: name, email, phone, division, message
+    const payload = {
+      name: (form.name && form.name.value || "").trim(),
+      email: (form.email && form.email.value || "").trim(),
+      phone: (form.phone && form.phone.value || "").trim(),
+      division: (form.division && form.division.value || "").trim(),
+      message: (form.message && form.message.value || "").trim(),
+    };
+
+    // Basic validation
+    for (const [k,v] of Object.entries(payload)) {
+      if (!v) { statusEl.textContent = "Please fill all fields ("+k+" missing)."; return false; }
+    }
+
+    try {
+      const { error } = await supabase.from("quotes").insert([payload]);
+      if (error) throw error;
+      statusEl.textContent = "Thank you! Your request has been received.";
+      form.reset();
+    } catch (err) {
+      console.error(err);
+      statusEl.textContent = "Sorry, something went wrong. Try again.";
+    }
+    return false;
+  }
+
+  // Exported function to keep compatibility with existing onsubmit="submitQuote(event)"
+  window.submitQuote = handleSubmit;
+
+  // Auto-hook if a matching form exists
+  window.addEventListener("DOMContentLoaded", () => {
+    const form = hookForm();
+    if (form) {
+      form.addEventListener("submit", handleSubmit);
+      // Remove action to avoid navigation
+      form.setAttribute("action", "#");
+    }
+  });
+</script>
+
+</body>
+</html>
